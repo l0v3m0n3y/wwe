@@ -5,7 +5,7 @@ web api for wwe.com World Wrestling Entertainment (WWE) is an American professio
 import Foundation
 import wwe
 
-let wwe = WWe()
+let wwe = WWE()
 
 do {
     let superstarsList = try await wwe.getTalentSuperstar()
