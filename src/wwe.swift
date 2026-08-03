@@ -117,4 +117,16 @@ public class WWE{
         let (data, _) = try await URLSession.shared.data(for: request)
         return try JSONSerialization.jsonObject(with: data)
     }
+
+    public func getVideoPlaylist(videoId: Int, playlistId: Int = 0, playlistOffset: Int = 0, parentPlaylistId: Int = 0, videoOffset: Int = 0) async throws -> Any {
+        let urlString = "\(api)/video-playlist/\(videoId)/\(playlistId)/\(playlistOffset)/\(parentPlaylistId)/\(videoOffset)"
+        guard let url = URL(string: urlString) else {
+            throw NSError(domain: "Invalid URL", code: -1)
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.allHTTPHeaderFields = headers
+        let (data, _) = try await URLSession.shared.data(for: request)
+        return try JSONSerialization.jsonObject(with: data)
+    }
 }
