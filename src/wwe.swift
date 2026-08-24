@@ -37,96 +37,56 @@ public class WWE{
         ]
 
     }
-
-    public func getTalentSuperstar() async throws -> Any {
-        let urlString = "\(superstar)/talent"
-        guard let url = URL(string: urlString) else {
+    private func fetchJSON(from urlString: String,method: HTTPMethod = .get,body: Data? = nil,queryParameters: [String: String]? = nil) async throws -> Any {
+        var urlComponents = URLComponents(string: urlString)
+        if let queryParameters = queryParameters {
+            urlComponents?.queryItems = queryParameters.map { URLQueryItem(name: $0.key, value: $0.value) }
+        }
+        guard let url = urlComponents?.url else {
             throw NSError(domain: "Invalid URL", code: -1)
         }
         var request = URLRequest(url: url)
-        request.httpMethod = "GET"
+        request.httpMethod = method.rawValue
         request.allHTTPHeaderFields = headers
+        if let body = body {
+            request.httpBody = body
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        }
         let (data, _) = try await URLSession.shared.data(for: request)
         return try JSONSerialization.jsonObject(with: data)
+    }
+    
+    public func getTalentSuperstar() async throws -> Any {
+        try await fetchJSON(from: "\(superstar)/talent")
     }
 
     public func getEntitlementInfo(entitlementId: Int) async throws -> Any {
-        let urlString = "\(vod)/entitlement/\(entitlementId)"
-        guard let url = URL(string: urlString) else {
-            throw NSError(domain: "Invalid URL", code: -1)
-        }
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        request.allHTTPHeaderFields = headers
-        let (data, _) = try await URLSession.shared.data(for: request)
-        return try JSONSerialization.jsonObject(with: data)
+        try await fetchJSON(from: "\(vod)/entitlement/\(entitlementId)")
     }
 
     public func searchByTerm(term: String,subLevel: Int = 1) async throws -> Any {
-        guard var components = URLComponents(string: "\(search)/v1/search") else {
-            throw URLError(.badURL)
-        }
-        components.queryItems = [
-            URLQueryItem(name: "device", value: "web"),
-            URLQueryItem(name: "term", value: term),
-            URLQueryItem(name: "country", value: "in"),
-            URLQueryItem(name: "sub_level", value: String(subLevel))
+        let parameters: [String: String] = [
+            "device": "web",
+            "term": term,
+            "country": "in",
+            "sub_level": String(subLevel)
         ]
-        guard let url = components.url else {
-            throw URLError(.badURL)
-        }
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        request.allHTTPHeaderFields = headers
-        let (data, _) = try await URLSession.shared.data(for: request)
-        return try JSONSerialization.jsonObject(with: data)
+        try await fetchJSON(from: "\(search)/v1/search",queryParameters: parameters)
     }
 
     public func getHighlightVideos(videoId: Int,playlistId: Int = 0) async throws -> Any {
-        let urlString = "\(api)/highlight-videos/\(videoId)/\(playlistId)"
-        guard let url = URL(string: urlString) else {
-            throw NSError(domain: "Invalid URL", code: -1)
-        }
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        request.allHTTPHeaderFields = headers
-        let (data, _) = try await URLSession.shared.data(for: request)
-        return try JSONSerialization.jsonObject(with: data)
+        try await fetchJSON(from: "\(api)/highlight-videos/\(videoId)/\(playlistId)")
     }
 
     public func getFeaturedVideos(videoId: Int,playlistId: Int = 0) async throws -> Any {
-        let urlString = "\(api)/featured-videos/\(videoId)/\(playlistId)"
-        guard let url = URL(string: urlString) else {
-            throw NSError(domain: "Invalid URL", code: -1)
-        }
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        request.allHTTPHeaderFields = headers
-        let (data, _) = try await URLSession.shared.data(for: request)
-        return try JSONSerialization.jsonObject(with: data)
+        try await fetchJSON(from: "\(api)/featured-videos/\(videoId)/\(playlistId)")
     }
 
     public func getGalleryRelated(nodeId: Int,itemsPerPage: Int = 14,itemsOffset: Int = 0) async throws -> Any {
-        let urlString = "\(api)/gallery-related/\(nodeId)/\(itemsPerPage)/\(itemsOffset)"
-        guard let url = URL(string: urlString) else {
-            throw NSError(domain: "Invalid URL", code: -1)
-        }
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        request.allHTTPHeaderFields = headers
-        let (data, _) = try await URLSession.shared.data(for: request)
-        return try JSONSerialization.jsonObject(with: data)
+        try await fetchJSON(from: "\(api)/gallery-related/\(nodeId)/\(itemsPerPage)/\(itemsOffset)")
     }
 
     public func getVideoPlaylist(videoId: Int, playlistId: Int = 0, playlistOffset: Int = 0, parentPlaylistId: Int = 0, videoOffset: Int = 0) async throws -> Any {
-        let urlString = "\(api)/video-playlist/\(videoId)/\(playlistId)/\(playlistOffset)/\(parentPlaylistId)/\(videoOffset)"
-        guard let url = URL(string: urlString) else {
-            throw NSError(domain: "Invalid URL", code: -1)
-        }
-        var request = URLRequest(url: url)
-        request.httpMethod = "GET"
-        request.allHTTPHeaderFields = headers
-        let (data, _) = try await URLSession.shared.data(for: request)
-        return try JSONSerialization.jsonObject(with: data)
+        try await fetchJSON(from: "\(api)/video-playlist/\(videoId)/\(playlistId)/\(playlistOffset)/\(parentPlaylistId)/\(videoOffset)")
     }
 }
