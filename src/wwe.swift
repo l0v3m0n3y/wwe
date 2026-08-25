@@ -57,11 +57,11 @@ public class WWE{
     }
     
     public func getTalentSuperstar() async throws -> Any {
-        try await fetchJSON(from: "\(superstar)/talent")
+        return try await fetchJSON(from: "\(superstar)/talent")
     }
 
     public func getEntitlementInfo(entitlementId: Int) async throws -> Any {
-        try await fetchJSON(from: "\(vod)/entitlement/\(entitlementId)")
+        return try await fetchJSON(from: "\(vod)/entitlement/\(entitlementId)")
     }
 
     public func searchByTerm(term: String,subLevel: Int = 1) async throws -> Any {
@@ -71,22 +71,22 @@ public class WWE{
             "country": "in",
             "sub_level": String(subLevel)
         ]
-        try await fetchJSON(from: "\(search)/v1/search",queryParameters: parameters)
+        return try await fetchJSON(from: "\(search)/v1/search",queryParameters: parameters)
     }
 
     public func getHighlightVideos(videoId: Int,playlistId: Int = 0) async throws -> Any {
-        try await fetchJSON(from: "\(api)/highlight-videos/\(videoId)/\(playlistId)")
+        return try await fetchJSON(from: "\(api)/highlight-videos/\(videoId)/\(playlistId)")
     }
 
     public func getFeaturedVideos(videoId: Int,playlistId: Int = 0) async throws -> Any {
-        try await fetchJSON(from: "\(api)/featured-videos/\(videoId)/\(playlistId)")
+        return try await fetchJSON(from: "\(api)/featured-videos/\(videoId)/\(playlistId)")
     }
 
     public func getGalleryRelated(nodeId: Int,itemsPerPage: Int = 14,itemsOffset: Int = 0) async throws -> Any {
-        try await fetchJSON(from: "\(api)/gallery-related/\(nodeId)/\(itemsPerPage)/\(itemsOffset)")
+        return try await fetchJSON(from: "\(api)/gallery-related/\(nodeId)/\(itemsPerPage)/\(itemsOffset)")
     }
 
     public func getVideoPlaylist(videoId: Int, playlistId: Int = 0, playlistOffset: Int = 0, parentPlaylistId: Int = 0, videoOffset: Int = 0) async throws -> Any {
-        try await fetchJSON(from: "\(api)/video-playlist/\(videoId)/\(playlistId)/\(playlistOffset)/\(parentPlaylistId)/\(videoOffset)")
+        return try await fetchJSON(from: "\(api)/video-playlist/\(videoId)/\(playlistId)/\(playlistOffset)/\(parentPlaylistId)/\(videoOffset)")
     }
 }
