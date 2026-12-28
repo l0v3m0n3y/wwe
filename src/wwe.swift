@@ -34,6 +34,7 @@ public class WWE{
     private let superstar = "https://www.wwe.com/superstar"
     private let search = "https://search.wwe.com/api"
     private let vod = "https://vod.wwe.com/v1"
+    private let shop = "https://shop.wwe.com/content"
     private var headers: [String: String]
     
     public init() {
@@ -100,5 +101,8 @@ public class WWE{
 
     public func getVideoPlaylist(videoId: Int, playlistId: Int = 0, playlistOffset: Int = 0, parentPlaylistId: Int = 0, videoOffset: Int = 0) async throws -> Any {
         return try await fetchJSON(from: "\(api)/video-playlist/\(videoId)/\(playlistId)/\(playlistOffset)/\(parentPlaylistId)/\(videoOffset)")
+    }
+    public func getShopPage(version: String = "v1798372018",xFrgSt: Int = 515529,locale: String = "en-US") async throws -> Any {
+        return try await fetchJSON(from: "\(shop)/nav/\(version)/\(xFrgSt)/\(locale).json")
     }
 }
