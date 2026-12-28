@@ -102,7 +102,16 @@ public class WWE{
     public func getVideoPlaylist(videoId: Int, playlistId: Int = 0, playlistOffset: Int = 0, parentPlaylistId: Int = 0, videoOffset: Int = 0) async throws -> Any {
         return try await fetchJSON(from: "\(api)/video-playlist/\(videoId)/\(playlistId)/\(playlistOffset)/\(parentPlaylistId)/\(videoOffset)")
     }
+    
     public func getShopPage(version: String = "v1798372018",xFrgSt: Int = 515529,locale: String = "en-US") async throws -> Any {
         return try await fetchJSON(from: "\(shop)/nav/\(version)/\(xFrgSt)/\(locale).json")
+    }
+    
+    public func searchPlace(place: String, searchId: Int = 625917069) async throws -> Any {
+        return try await fetchJSON(from: "\(api)/places/autocomplete/\(place)/\(searchId)")
+    }
+
+    public func getPlaceById(placeId: String, searchId: Int = 625917069) async throws -> Any {
+        return try await fetchJSON(from: "\(api)/places/details/\(placeId)/address_component,geometry/\(searchId)")
     }
 }
