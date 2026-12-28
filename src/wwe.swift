@@ -90,6 +90,10 @@ public class WWE{
         return try await fetchJSON(from: "\(api)/featured-videos/\(videoId)/\(playlistId)")
     }
 
+    public func getGalleryImages(nodeId: Int,itemsPerPage: Int = 14,offset: Int = 0,itemsOffset: Int = 0) async throws -> Any {
+        return try await fetchJSON(from: "\(api)/gallery/\(nodeId)/\(itemsPerPage)/\(ofset)/\(itemsOffset)")
+    }
+
     public func getGalleryRelated(nodeId: Int,itemsPerPage: Int = 14,itemsOffset: Int = 0) async throws -> Any {
         return try await fetchJSON(from: "\(api)/gallery-related/\(nodeId)/\(itemsPerPage)/\(itemsOffset)")
     }
