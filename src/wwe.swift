@@ -35,6 +35,7 @@ public class WWE{
     private let search = "https://search.wwe.com/api"
     private let vod = "https://vod.wwe.com/v1"
     private let shop = "https://shop.wwe.com/content"
+    private let lookup = "https://lookup.wwe.com"
     private var headers: [String: String]
     
     public init() {
@@ -113,5 +114,9 @@ public class WWE{
 
     public func getPlaceById(placeId: String, searchId: Int = 625917069) async throws -> Any {
         return try await fetchJSON(from: "\(api)/places/details/\(placeId)/address_component,geometry/\(searchId)")
+    }
+
+    public func getMyIpLookup() async throws -> Any {
+        return try await fetchJSON(from: "\(lookup)/geo")
     }
 }
