@@ -93,7 +93,7 @@ public class WWE{
     }
 
     public func getGalleryImages(nodeId: Int,itemsPerPage: Int = 14,offset: Int = 0,itemsOffset: Int = 0) async throws -> Any {
-        return try await fetchJSON(from: "\(api)/gallery/\(nodeId)/\(itemsPerPage)/\(ofset)/\(itemsOffset)")
+        return try await fetchJSON(from: "\(api)/gallery/\(nodeId)/\(itemsPerPage)/\(offset)/\(itemsOffset)")
     }
 
     public func getGalleryRelated(nodeId: Int,itemsPerPage: Int = 14,itemsOffset: Int = 0) async throws -> Any {
